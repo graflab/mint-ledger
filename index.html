@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mint ledger · Solana</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182c2b;background:#f3f3e9;font:16px/1.35 Arial,sans-serif}main{max-width:1220px;padding:28px 40px;margin:auto}header,nav,.bar,.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer,.meta{font-size:14px}b{font-weight:700}header{border-bottom:1px solid #b1c0b6;padding-bottom:14px}header b{letter-spacing:.14em}#source{background:#ffd092;padding:5px 10px;border-radius:4px}h1{font:normal 46px/1.1 Georgia,serif;margin:20px 0 7px;letter-spacing:-1.3px}p{margin:4px 0 12px}#summary{background:#113b38;color:white;display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0;padding:17px 0;border-radius:8px}#summary div{padding:0 22px;border-left:1px solid #41706a}#summary div:first-child{border:0}#summary b{display:block;font-size:35px;color:#c9fa89}nav{margin:16px 0}button{background:none;border:1px solid #7f9389;border-radius:20px;padding:8px 15px;cursor:pointer;font:inherit;margin-right:5px}button[aria-pressed=true]{background:#113b38;color:white}article{background:white;border-left:4px solid #668b7e;border-radius:3px;padding:13px 18px;margin-top:8px}article.multi{border-color:#c96225}details summary{cursor:pointer}summary b{font-size:18px}summary span{float:right}.meter{display:flex;gap:2px;border-radius:3px;overflow:hidden;height:10px;margin:10px 0}.meta{color:#475e59}.bar{padding:6px 0;border-top:1px solid #eee;font-size:15px}code{overflow-wrap:anywhere}footer{border-top:1px solid #a8bcae;padding-top:12px;margin-top:17px}a{color:#18524e}#empty{font-weight:bold}@media(max-width:760px){main{padding:16px}h1{font-size:32px}#summary{grid-template-columns:repeat(2,1fr);font-size:14px}#summary div{padding:9px}#summary b{font-size:24px}summary span{float:none;display:block;font-size:14px}button{padding:6px 8px;font-size:14px}}#load{padding:14px 0 0}#load label{font-weight:bold;display:inline-block;margin-right:12px}#load input{max-width:100%;margin:8px 5px 8px 0}#note{font-size:14px;color:#456358}#source{overflow-wrap:anywhere}#rows summary{overflow-wrap:anywhere}#rows .bar code{max-width:100%}</style>
+<main><header><b>MINT LEDGER &nbsp; / &nbsp; SOLANA</b><span id="source"></span></header>
+<section id="load"><label for="input">Open saved CoinGecko JSON</label><input type="file" accept=".json,application/json" id="input"><button id="reset">Restore example</button><p id="note" role="status">This example is invented. Open a Solana trending pools response to check your own sample. The file stays on your device.</p></section><h1>How many mints share a symbol?</h1><p id="story"></p><section id="summary"></section>
+<nav><div><button id="all" aria-pressed="true">All symbols</button><button id="many" aria-pressed="false">Shared symbols</button></div><div class="meta" id="meta"></div></nav>
+<section id="rows"></section><footer><b>Method</b> &nbsp; One results page. Distinct pools grouped by uppercased base symbol, then by exact mint. Bars compare known pool reserves within each symbol. Missing reserves are omitted. A shared label alone says nothing about safety or ownership. <a href="https://www.coingecko.com/en/api">Data provided by CoinGecko</a> for API reports. The illustration uses invented records.</footer></main>
+<script>
+const illustration=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('eyJyb3dzIjogW3sic3ltYm9sIjogIlBJTkUiLCAicGFydHMiOiBbeyJtaW50IjogIklsbHVzdHJhdGlvbkEiLCAicG9vbHMiOiAyLCAidXNkIjogNDIwMDAuMCwgIm1pc3NpbmciOiAwfSwgeyJtaW50IjogIklsbHVzdHJhdGlvbkIiLCAicG9vbHMiOiAxLCAidXNkIjogODQwMC4wLCAibWlzc2luZyI6IDB9XSwgInZhbHVlIjogNTA0MDAuMH0sIHsic3ltYm9sIjogIkRVU0siLCAicGFydHMiOiBbeyJtaW50IjogIklsbHVzdHJhdGlvbkMiLCAicG9vbHMiOiAyLCAidXNkIjogMzcxMDAuMCwgIm1pc3NpbmciOiAwfV0sICJ2YWx1ZSI6IDM3MTAwLjB9LCB7InN5bWJvbCI6ICJSSURHRSIsICJwYXJ0cyI6IFt7Im1pbnQiOiAiSWxsdXN0cmF0aW9uRCIsICJwb29scyI6IDEsICJ1c2QiOiAyNDAwMC4wLCAibWlzc2luZyI6IDB9XSwgInZhbHVlIjogMjQwMDAuMH0sIHsic3ltYm9sIjogIkVMTSIsICJwYXJ0cyI6IFt7Im1pbnQiOiAiSWxsdXN0cmF0aW9uRSIsICJwb29scyI6IDEsICJ1c2QiOiAxMjAwMC4wLCAibWlzc2luZyI6IDB9XSwgInZhbHVlIjogMTIwMDAuMH0sIHsic3ltYm9sIjogIkZBTExTIiwgInBhcnRzIjogW3sibWludCI6ICJJbGx1c3RyYXRpb25GIiwgInBvb2xzIjogMSwgInVzZCI6IDM1MDAuMCwgIm1pc3NpbmciOiAwfV0sICJ2YWx1ZSI6IDM1MDAuMH1dLCAic2tpcHBlZCI6IDAsICJwb29scyI6IDgsICJzb3VyY2UiOiAiSWxsdXN0cmF0aW9uIFx1MDBiNyBzeW50aGV0aWMgZGF0YSIsICJzdGFtcCI6ICIyMDI2LTEyLTEzIDE0OjAzIFVUQyJ9'),a=>a.charCodeAt(0))));
+const $=id=>document.getElementById(id), usd=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function add(parent,tag,text,cls=''){let a=document.createElement(tag);a.textContent=text;a.className=cls;parent.appendChild(a);return a}
+function analyze(saved){
+  if(!Array.isArray(saved?.data)||!Array.isArray(saved?.included))throw Error('Include pool data and base_token metadata.');
+  const meta=new Map(), seen=new Set(), group=new Map();
+  for(const t of saved.included){
+    const symbol=t?.attributes?.symbol;
+    if(t?.type!=='token'||typeof symbol!=='string'||!symbol.trim())continue;
+    const s=symbol.trim().toUpperCase();
+    if(meta.has(t.id)&&meta.get(t.id)!==s)throw Error('Conflicting symbols for one mint. Check the input.');
+    meta.set(t.id,s);
+  }
+  let skipped=0;
+  for(const p of saved.data){
+    const id=p?.id, base=p?.relationships?.base_token?.data?.id,s=meta.get(base);
+    if(typeof id!=='string'||typeof base!=='string'||!/^solana_.+/.test(id)||!/^solana_.+/.test(base)||!s||seen.has(id)){skipped++;continue}
+    seen.add(id);
+    if(!group.has(s))group.set(s,new Map());
+    const m=group.get(s),mint=base.slice(7);
+    if(!m.has(mint))m.set(mint,{mint,pools:0,usd:0,missing:0});
+    const row=m.get(mint),v=p.attributes?.reserve_in_usd;
+    row.pools++;
+    if((typeof v==='number'||(typeof v==='string'&&/^\d+(\.\d+)?([eE][+-]?\d+)?$/.test(v.trim())))&&Number.isFinite(Number(v))&&Number(v)>=0)row.usd+=Number(v);
+    else row.missing++;
+  }
+  if(!seen.size)throw Error('No usable Solana pools. Include base_token metadata.');
+  const rows=Array.from(group,([symbol,m])=>{
+    const parts=Array.from(m.values()).sort((a,b)=>b.usd-a.usd);
+    const value=parts.reduce((n,p)=>n+p.usd,0);
+    if(!Number.isFinite(value))throw Error('Reserve total is too large.');
+    return {symbol,parts,value};
+  }).sort((a,b)=>b.parts.length-a.parts.length||b.value-a.value||a.symbol.localeCompare(b.symbol));
+  return {rows,pools:seen.size,skipped};
+}
+if(typeof module!=='undefined')module.exports=analyze;
+
+function draw(d){$("summary").replaceChildren();
+let num=d.rows.reduce((a,r)=>a+r.parts.length,0),multi=d.rows.filter(r=>r.parts.length>1);
+$('source').textContent=d.source+'  /  '+d.stamp;
+$('story').textContent='Grouping by ticker alone would hide '+(num-d.rows.length)+' of '+num+' distinct base mints in this sample.';
+[[d.pools,'Pools counted'],[d.rows.length,'Base symbols'],[num,'Base mints'],[multi.length,'Shared symbols']].forEach(([v,t])=>{let a=add($('summary'),'div','');add(a,'b',v);a.append(t)});
+$('meta').textContent='Pool reserves in USD  ·  '+d.skipped+' duplicate or unusable rows skipped';
+function show(only){
+$('all').setAttribute('aria-pressed',!only);$('many').setAttribute('aria-pressed',only);
+let root=$('rows');root.replaceChildren(); if(only&&!multi.length)add(root,'p','No shared base symbols observed in this sample.');
+for(let r of (only?multi:d.rows)){
+let many=r.parts.length>1;let item=add(root,'article','',many?'multi':''),a=add(item,'details','');a.open=many;
+let s=add(a,'summary','');add(s,'b',r.symbol);add(s,'span',r.parts.length+' mint'+(many?'s':'')+'   /   '+usd(r.value)+' known reserves');
+let meter=add(a,'div','','meter');
+r.parts.forEach((p,i)=>{let color=['#238779','#dc813a','#7c639e','#315884'][i%4],bar=add(meter,'div','');bar.style.width=(r.value?p.usd/r.value*100:0)+'%';bar.style.background=color;
+let line=add(a,'div','','bar');add(line,'code',p.mint).style.borderLeft='6px solid '+color; add(line,'span',p.pools+' pool'+(p.pools>1?'s':'')+'   ·   '+usd(p.usd)+(p.missing?'   ·   '+p.missing+' missing':''));});
+}}
+$('all').onclick=()=>show(false);$('many').onclick=()=>show(true); show(false);
+
+}
+let generation=0;
+$('input').onchange=async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  const id=++generation;
+  try{
+    if(file.size>2*1024*1024)throw Error('Choose one response smaller than 2 MB.');
+    const raw=await file.text();if(id!==generation)return;
+    let saved;try{saved=JSON.parse(raw)}catch{throw Error('The file is not valid JSON.')}
+    const val=analyze(saved);
+    const fixture=saved.included.some(t=>String(t?.id).startsWith('solana_Illustration'));
+    draw({...val,source:fixture?'Illustration · synthetic data':'Local file · origin unverified',stamp:new Date().toISOString()});
+    $('note').textContent=fixture?'This is an invented example.':'Local import. Verify the file source and observation date before quoting. The time above is the import time.';
+  }catch(err){$('note').textContent=err.message+' Previous view retained.'}
+  finally{if(id===generation)e.target.value=''}
+};
+$('reset').onclick=()=>{generation++;draw(illustration);$('note').textContent='Invented example restored. No live observations.'};
+draw(illustration);
+</script></html>

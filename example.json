@@ -1,0 +1,214 @@
+{
+  "data": [
+    {
+      "type": "pool",
+      "id": "solana_pool00",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_IllustrationA"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_IllustrationQuote"
+          }
+        }
+      },
+      "attributes": {
+        "reserve_in_usd": "31000"
+      }
+    },
+    {
+      "type": "pool",
+      "id": "solana_pool01",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_IllustrationA"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_IllustrationQuote"
+          }
+        }
+      },
+      "attributes": {
+        "reserve_in_usd": "11000"
+      }
+    },
+    {
+      "type": "pool",
+      "id": "solana_pool10",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_IllustrationB"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_IllustrationQuote"
+          }
+        }
+      },
+      "attributes": {
+        "reserve_in_usd": "8400"
+      }
+    },
+    {
+      "type": "pool",
+      "id": "solana_pool20",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_IllustrationC"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_IllustrationQuote"
+          }
+        }
+      },
+      "attributes": {
+        "reserve_in_usd": "28100"
+      }
+    },
+    {
+      "type": "pool",
+      "id": "solana_pool21",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_IllustrationC"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_IllustrationQuote"
+          }
+        }
+      },
+      "attributes": {
+        "reserve_in_usd": "9000"
+      }
+    },
+    {
+      "type": "pool",
+      "id": "solana_pool30",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_IllustrationD"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_IllustrationQuote"
+          }
+        }
+      },
+      "attributes": {
+        "reserve_in_usd": "24000"
+      }
+    },
+    {
+      "type": "pool",
+      "id": "solana_pool40",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_IllustrationE"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_IllustrationQuote"
+          }
+        }
+      },
+      "attributes": {
+        "reserve_in_usd": "12000"
+      }
+    },
+    {
+      "type": "pool",
+      "id": "solana_pool50",
+      "relationships": {
+        "base_token": {
+          "data": {
+            "id": "solana_IllustrationF"
+          }
+        },
+        "quote_token": {
+          "data": {
+            "id": "solana_IllustrationQuote"
+          }
+        }
+      },
+      "attributes": {
+        "reserve_in_usd": "3500"
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "token",
+      "id": "solana_IllustrationQuote",
+      "attributes": {
+        "symbol": "USD",
+        "address": "IllustrationQuote"
+      }
+    },
+    {
+      "type": "token",
+      "id": "solana_IllustrationA",
+      "attributes": {
+        "symbol": "PINE",
+        "address": "IllustrationA"
+      }
+    },
+    {
+      "type": "token",
+      "id": "solana_IllustrationB",
+      "attributes": {
+        "symbol": "PINE",
+        "address": "IllustrationB"
+      }
+    },
+    {
+      "type": "token",
+      "id": "solana_IllustrationC",
+      "attributes": {
+        "symbol": "DUSK",
+        "address": "IllustrationC"
+      }
+    },
+    {
+      "type": "token",
+      "id": "solana_IllustrationD",
+      "attributes": {
+        "symbol": "RIDGE",
+        "address": "IllustrationD"
+      }
+    },
+    {
+      "type": "token",
+      "id": "solana_IllustrationE",
+      "attributes": {
+        "symbol": "ELM",
+        "address": "IllustrationE"
+      }
+    },
+    {
+      "type": "token",
+      "id": "solana_IllustrationF",
+      "attributes": {
+        "symbol": "FALLS",
+        "address": "IllustrationF"
+      }
+    }
+  ]
+}
